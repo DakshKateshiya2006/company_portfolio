@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}{{ job.title }} | Northstar Studio{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-light">
+    <!-- Back Button -->
+    <a href="{% url 'careers' %}" class="btn btn-outline-secondary btn-sm mb-4">
+        <i class="fa-solid fa-arrow-left me-2"></i>Back to Careers
+    </a>
+
+    <!-- Job Header -->
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25 mb-3 px-3 py-2">{{ job.department }}</span>
+            <h1 class="display-5 fw-bold text-light mb-3">{{ job.title }}</h1>
+            <p class="lead text-muted">{{ job.tagline }}</p>
+
+            <div class="d-flex flex-wrap gap-4 mt-4 text-muted small p-3 rounded-3 bg-secondary bg-opacity-10 border border-secondary border-opacity-50">
+                <span><i class="fa-solid fa-location-dot me-2 text-info"></i>{{ job.location }}</span>
+                <span><i class="fa-solid fa-briefcase me-2 text-info"></i>{{ job.type }}</span>
+                <span><i class="fa-solid fa-clock me-2 text-info"></i>{{ job.experience }} experience</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Body -->
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <!-- Job Overview -->
+            <div class="mb-5">
+                <h3 class="fw-semibold text-light mb-3">Job Description</h3>
+                <p class="text-light text-opacity-75" style="line-height: 1.8;">{{ job.description }}</p>
+            </div>
+
+            <!-- Duties -->
+            <div class="mb-5">
+                <h3 class="fw-semibold text-light mb-3">Key Responsibilities</h3>
+                <ul class="list-unstyled">
+                    {% for duty in job.duties %}
+                    <li class="mb-3 d-flex align-items-start text-light text-opacity-75" style="line-height: 1.7;">
+                        <i class="fa-solid fa-circle-check text-info me-3 mt-1"></i>
+                        {{ duty }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Requirements -->
+            <div class="mb-5">
+                <h3 class="fw-semibold text-light mb-3">Requirements & Skills</h3>
+                <ul class="list-unstyled">
+                    {% for req in job.requirements %}
+                    <li class="mb-3 d-flex align-items-start text-light text-opacity-75" style="line-height: 1.7;">
+                        <i class="fa-solid fa-circle-check text-info me-3 mt-1"></i>
+                        {{ req }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <!-- Sidebar CTA -->
+        <div class="col-lg-4">
+            <div class="p-4 rounded-4 border border-secondary bg-secondary bg-opacity-10 shadow-sm sticky-top" style="top: 100px; z-index: 1;">
+                <h4 class="fw-semibold text-light mb-3"><i class="fa-solid fa-briefcase me-2 text-info"></i>Apply for this Role</h4>
+                <p class="text-muted small mb-4">Interested in working with us? Send your resume, cover letter, and GitHub profile links to our talent inbox.</p>
+                
+                <div class="mb-4">
+                    <small class="text-muted d-block text-uppercase mb-2" style="font-size: 0.75rem; letter-spacing: 0.05em;">Submit via Email</small>
+                    <a href="mailto:careers@northstar.studio?subject=Application:%20{{ job.title }}" class="btn btn-primary w-100 py-2.5">
+                        Apply Now <i class="fa-solid fa-envelope ms-2"></i>
+                    </a>
+                </div>
+
+                <div class="text-center">
+                    <span class="text-muted small">Or share this opportunity with your network.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

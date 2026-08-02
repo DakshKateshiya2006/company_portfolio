@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | Northstar Studio{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="py-5 position-relative overflow-hidden">
+    <div class="container py-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="badge rounded-pill bg-primary bg-opacity-25 text-info border border-info border-opacity-25 mb-3 px-3 py-2">Premium Digital Studio</span>
+                <h1 class="display-4 fw-bold mb-3 text-light">We engineer high-performance web systems and refined interfaces.</h1>
+                <p class="lead text-muted mb-4">From enterprise-scale API integrations to slick client dashboards, we deliver robust, Django-powered web architecture designed to help ambitious companies scale.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="{% url 'portfolio' %}" class="btn btn-primary btn-lg px-4 py-2"><i class="fa-solid fa-folder-open me-2"></i>Explore Our Work</a>
+                    <a href="{% url 'contact' %}" class="btn btn-outline-light btn-lg px-4 py-2"><i class="fa-solid fa-envelope me-2"></i>Get in Touch</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="p-4 rounded-4 border border-secondary bg-secondary bg-opacity-10 shadow-lg">
+                    <h4 class="fw-semibold mb-4 text-info"><i class="fa-solid fa-server me-2"></i>Why Engineering Teams Partner With Us</h4>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-3 d-flex align-items-start">
+                            <i class="fa-solid fa-shield-halved text-success me-3 mt-1"></i>
+                            <div>
+                                <strong class="text-light d-block">Production-Ready Django</strong>
+                                <span class="text-muted small">Optimized database structures, secure authentication, and scalable API layers.</span>
+                            </div>
+                        </li>
+                        <li class="mb-3 d-flex align-items-start">
+                            <i class="fa-solid fa-gauge-high text-success me-3 mt-1"></i>
+                            <div>
+                                <strong class="text-light d-block">Aesthetic & Clean UI/UX</strong>
+                                <span class="text-muted small">Modern glassmorphic designs, dark modes, and high-performance frontend interactions.</span>
+                            </div>
+                        </li>
+                        <li class="mb-0 d-flex align-items-start">
+                            <i class="fa-solid fa-cloud-arrow-up text-success me-3 mt-1"></i>
+                            <div>
+                                <strong class="text-light d-block">Cloud Native & DevOps Ready</strong>
+                                <span class="text-muted small">Dockerized configurations, structured environmental variables, and smooth migrations.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Grid Section -->
+<section class="py-5 border-top border-bottom border-secondary bg-secondary bg-opacity-5">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-md-3">
+                <div class="p-4 rounded-4 border border-secondary bg-dark">
+                    <h3 class="fw-bold text-info">120+</h3>
+                    <p class="text-muted mb-0">Global deployments</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-4 border border-secondary bg-dark">
+                    <h3 class="fw-bold text-info">450M+</h3>
+                    <p class="text-muted mb-0">End-user data scale</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-4 border border-secondary bg-dark">
+                    <h3 class="fw-bold text-info">99.9%</h3>
+                    <p class="text-muted mb-0">Uptime guarantee achieved</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-4 border border-secondary bg-dark">
+                    <h3 class="fw-bold text-info">100%</h3>
+                    <p class="text-muted mb-0">Client satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Technologies Grid -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge rounded-pill bg-primary bg-opacity-25 text-info border border-info border-opacity-25 mb-2 px-3 py-2">The Stack</span>
+            <h2 class="fw-bold text-light">Built on Modern Technology</h2>
+            <p class="text-muted">We leverage robust open-source standards to build stable software.</p>
+        </div>
+        <div class="row row-cols-2 row-cols-md-6 g-4 text-center justify-content-center">
+            <div class="col"><div class="p-3 rounded-3 border border-secondary bg-secondary bg-opacity-10"><i class="fa-brands fa-python fa-2x text-info mb-2"></i><div class="small fw-semibold text-muted">Python</div></div></div>
+            <div class="col"><div class="p-3 rounded-3 border border-secondary bg-secondary bg-opacity-10"><i class="fa-solid fa-cube fa-2x text-info mb-2"></i><div class="small fw-semibold text-muted">Django</div></div></div>
+            <div class="col"><div class="p-3 rounded-3 border border-secondary bg-secondary bg-opacity-10"><i class="fa-solid fa-database fa-2x text-info mb-2"></i><div class="small fw-semibold text-muted">PostgreSQL</div></div></div>
+            <div class="col"><div class="p-3 rounded-3 border border-secondary bg-secondary bg-opacity-10"><i class="fa-brands fa-docker fa-2x text-info mb-2"></i><div class="small fw-semibold text-muted">Docker</div></div></div>
+            <div class="col"><div class="p-3 rounded-3 border border-secondary bg-secondary bg-opacity-10"><i class="fa-brands fa-aws fa-2x text-info mb-2"></i><div class="small fw-semibold text-muted">AWS</div></div></div>
+            <div class="col"><div class="p-3 rounded-3 border border-secondary bg-secondary bg-opacity-10"><i class="fa-brands fa-js fa-2x text-info mb-2"></i><div class="small fw-semibold text-muted">Javascript</div></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-5 bg-secondary bg-opacity-5 border-top border-secondary">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-light">Loved by Engineering Leaders</h2>
+            <p class="text-muted">Read feedback from our client partners who scaled their applications with our team.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="p-4 rounded-4 border border-secondary bg-dark h-100 d-flex flex-column">
+                    <p class="text-light text-opacity-75 flex-grow-1 font-monospace">"Northstar Studio completely transformed our subscriber tracking interface. Their event-driven Django stack resolved database deadlocks and gave us real-time capabilities under high load."</p>
+                    <div class="mt-3">
+                        <strong class="d-block text-info">Director of Cloud Platforms</strong>
+                        <span class="text-muted small">Jio Platforms Integration</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-4 rounded-4 border border-secondary bg-dark h-100 d-flex flex-column">
+                    <p class="text-light text-opacity-75 flex-grow-1 font-monospace">"The multi-tenant SaaS foundation they delivered is secure, clean, and easily maintainable. Our onboarding team can deploy a new regional site in minutes."</p>
+                    <div class="mt-3">
+                        <strong class="d-block text-info">VP of Engineering</strong>
+                        <span class="text-muted small">Global Commerce Group</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

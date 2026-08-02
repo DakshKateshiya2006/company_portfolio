@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}About Us | Northstar Studio{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- About Story Section -->
+    <div class="row align-items-center g-5 mb-5">
+        <div class="col-lg-7">
+            <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25 mb-3 px-3 py-2">Our Mission</span>
+            <h1 class="display-5 fw-bold text-light mb-4">Engineering web platforms that stand the test of scale.</h1>
+            <p class="lead text-muted" style="line-height: 1.8;">Founded in 2021, Northstar Studio was created by a small collective of Python and Django system architects who believed that enterprise web applications should be as beautiful as they are resilient.</p>
+            <p class="text-light text-opacity-75" style="line-height: 1.8;">We help high-growth startups and established industrial leaders migrate away from heavy legacy monolithic frameworks into fast, secure, and easily maintainable Django and REST architectures. We pride ourselves on clean engineering, zero communication overhead, and absolute alignment with developer best practices.</p>
+        </div>
+        <div class="col-lg-5 text-center">
+            <div class="p-5 rounded-4 border border-secondary bg-secondary bg-opacity-10 shadow-lg">
+                <i class="fa-solid fa-compass fa-5x text-info mb-4"></i>
+                <h4 class="fw-semibold text-light">Guided by Clarity</h4>
+                <p class="text-muted small mb-0">Our work is clean, our documentation is meticulous, and our codebases are built to be easily integrated by your in-house teams.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Values Section -->
+    <div class="py-5 border-top border-secondary">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-light">Our Core Values</h2>
+            <p class="text-muted">The foundational principles that guide every pull request and design system.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 bg-secondary bg-opacity-10 border border-secondary p-4">
+                    <div class="card-body">
+                        <div class="text-info mb-3"><i class="fa-solid fa-code fa-2x"></i></div>
+                        <h4 class="card-title fw-bold text-light">Engineering Integrity</h4>
+                        <p class="card-text text-muted">We do not write quick hacks. We write strict, structured Python code, complete with solid unit tests, comprehensive migrations, and clean typing.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 bg-secondary bg-opacity-10 border border-secondary p-4">
+                    <div class="card-body">
+                        <div class="text-info mb-3"><i class="fa-solid fa-lock fa-2x"></i></div>
+                        <h4 class="card-title fw-bold text-light">Security First</h4>
+                        <p class="card-text text-muted">All products undergo thorough automated security audits. SQL injections, cross-site scripting, and credential leaks are guarded against by default.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 bg-secondary bg-opacity-10 border border-secondary p-4">
+                    <div class="card-body">
+                        <div class="text-info mb-3"><i class="fa-solid fa-people-carry-box fa-2x"></i></div>
+                        <h4 class="card-title fw-bold text-light">True Partnership</h4>
+                        <p class="card-text text-muted">We embed directly into our client's Slack, Jira, and GitHub channels. We collaborate as peers to solve the hardest domain problems.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leadership Section -->
+    <div class="py-5 border-top border-secondary">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-light">Technical Leadership</h2>
+            <p class="text-muted">The senior architects steering our product delivery.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4 text-center">
+                <div class="p-4 rounded-4 border border-secondary bg-secondary bg-opacity-5">
+                    <div class="bg-secondary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <i class="fa-solid fa-user-tie fa-2x text-info"></i>
+                    </div>
+                    <h5 class="fw-bold text-light mb-1">Aravind Nair</h5>
+                    <p class="text-info small mb-3">Co-Founder & CTO</p>
+                    <p class="text-muted small">Ex-Jio Platforms, Django Software Foundation member. Enjoys optimizing database connection pools and database query execution trees.</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="p-4 rounded-4 border border-secondary bg-secondary bg-opacity-5">
+                    <div class="bg-secondary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <i class="fa-solid fa-user-ninja fa-2x text-info"></i>
+                    </div>
+                    <h5 class="fw-bold text-light mb-1">Sarah Jenkins</h5>
+                    <p class="text-info small mb-3">Director of UX Engineering</p>
+                    <p class="text-muted small">Specializes in responsive glassmorphic interfaces and custom interactive CSS. Advocates for WCAG AAA accessibility across all studio builds.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

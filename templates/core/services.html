@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}Services | Northstar Studio{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header Section -->
+    <div class="row mb-5 text-center justify-content-center">
+        <div class="col-lg-8">
+            <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25 mb-3 px-3 py-2">Expertise</span>
+            <h1 class="display-5 fw-bold text-light mb-3">Our Core Engineering Services</h1>
+            <p class="lead text-muted">We build resilient backend systems, secure APIs, and responsive, interactive frontend dashboards.</p>
+        </div>
+    </div>
+
+    <!-- Detailed Services Cards -->
+    <div class="row g-4 mb-5">
+        <!-- Web Development -->
+        <div class="col-md-6">
+            <div class="card h-100 bg-secondary bg-opacity-10 border border-secondary p-4">
+                <div class="card-body">
+                    <div class="text-info mb-3"><i class="fa-solid fa-code fa-2x"></i></div>
+                    <h3 class="fw-bold text-light mb-3">Custom Web Application Development</h3>
+                    <p class="text-muted mb-4">We architect fast, scalable, and secure backend servers using Python, Django, and Django REST Framework. From multi-tenant SaaS structures to complex internal business portals, we construct robust platforms with rigorous test coverage.</p>
+                    <ul class="list-unstyled text-light text-opacity-75 small">
+                        <li class="mb-2"><i class="fa-solid fa-chevron-right text-info me-2"></i>Django REST Framework & FastAPI integrations</li>
+                        <li class="mb-2"><i class="fa-solid fa-chevron-right text-info me-2"></i>Database schema design & optimization (PostgreSQL / SQLite)</li>
+                        <li class="mb-0"><i class="fa-solid fa-chevron-right text-info me-2"></i>Redis-backed caching and asynchronous worker pools (Celery)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- UI/UX Design -->
+        <div class="col-md-6">
+            <div class="card h-100 bg-secondary bg-opacity-10 border border-secondary p-4">
+                <div class="card-body">
+                    <div class="text-info mb-3"><i class="fa-solid fa-wand-magic-sparkles fa-2x"></i></div>
+                    <h3 class="fw-bold text-light mb-3">Premium Interface Design & UI Kits</h3>
+                    <p class="text-muted mb-4">We create beautiful interactive experiences utilizing tailored CSS stylesheets and modern design systems. Our layouts prioritize rich aesthetics (dark mode, glassmorphism, responsive grids) and accessible typography.</p>
+                    <ul class="list-unstyled text-light text-opacity-75 small">
+                        <li class="mb-2"><i class="fa-solid fa-chevron-right text-info me-2"></i>Figma prototyping & custom component frameworks</li>
+                        <li class="mb-2"><i class="fa-solid fa-chevron-right text-info me-2"></i>Vanilla CSS optimization & Bootstrap 5 customizations</li>
+                        <li class="mb-0"><i class="fa-solid fa-chevron-right text-info me-2"></i>WCAG AAA web accessibility compliance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- DevOps & Scalability -->
+        <div class="col-md-6">
+            <div class="card h-100 bg-secondary bg-opacity-10 border border-secondary p-4">
+                <div class="card-body">
+                    <div class="text-info mb-3"><i class="fa-solid fa-cloud-arrow-up fa-2x"></i></div>
+                    <h3 class="fw-bold text-light mb-3">Cloud Infrastructure & DevOps</h3>
+                    <p class="text-muted mb-4">We dockerize and containerize codebases to guarantee absolute environment parity from local dev to staging and production. We design secure AWS, Heroku, or GCP pipelines with automated testing and migrations.</p>
+                    <ul class="list-unstyled text-light text-opacity-75 small">
+                        <li class="mb-2"><i class="fa-solid fa-chevron-right text-info me-2"></i>Docker Compose configuration for local system parity</li>
+                        <li class="mb-2"><i class="fa-solid fa-chevron-right text-info me-2"></i>GitHub Actions CI/CD pipeline automation</li>
+                        <li class="mb-0"><i class="fa-solid fa-chevron-right text-info me-2"></i>Secure deployment templates & .env protection protocols</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Audits -->
+        <div class="col-md-6">
+            <div class="card h-100 bg-secondary bg-opacity-10 border border-secondary p-4">
+                <div class="card-body">
+                    <div class="text-info mb-3"><i class="fa-solid fa-gauge-high fa-2x"></i></div>
+                    <h3 class="fw-bold text-light mb-3">Performance Audits & Code Reviews</h3>
+                    <p class="text-muted mb-4">Is your Django app running slow? We specialize in profiling active systems, catching N+1 query problems, implementing index structures on databases, and checking for common server security vulnerabilities.</p>
+                    <ul class="list-unstyled text-light text-opacity-75 small">
+                        <li class="mb-2"><i class="fa-solid fa-chevron-right text-info me-2"></i>Django Debug Toolbar and query optimization</li>
+                        <li class="mb-2"><i class="fa-solid fa-chevron-right text-info me-2"></i>Static code analysis & security scanning (Bandit, Flake8)</li>
+                        <li class="mb-0"><i class="fa-solid fa-chevron-right text-info me-2"></i>Architectural reviews & modernization roadmaps</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="p-5 rounded-4 border border-secondary bg-secondary bg-opacity-5 text-center">
+        <h2 class="fw-bold text-light mb-3">Ready to upgrade your system architecture?</h2>
+        <p class="text-muted mb-4">Schedule a call with our team to review your technical challenges and design an action plan.</p>
+        <a href="{% url 'contact' %}" class="btn btn-primary btn-lg px-5 py-3">Book an Engineering Audit</a>
+    </div>
+</div>
+{% endblock %}

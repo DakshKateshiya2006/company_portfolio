@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}{{ project.title }} | Company Portfolio{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Back button -->
+    <a href="{% url 'portfolio' %}" class="btn btn-outline-secondary btn-sm mb-4">
+        <i class="fa-solid fa-arrow-left me-2"></i>Back to Portfolio
+    </a>
+
+    <!-- Header Section -->
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <span class="badge bg-primary bg-opacity-20 text-info border border-info border-opacity-25 mb-3 px-3 py-2">Case Study</span>
+            <h1 class="display-5 fw-bold text-light mb-3">{{ project.title }}</h1>
+            <p class="lead text-muted">{{ project.tagline }}</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="row g-5">
+        <!-- Details Column -->
+        <div class="col-lg-8">
+            <!-- Project Overview -->
+            <div class="mb-5">
+                <h3 class="fw-semibold text-light mb-3">Project Overview</h3>
+                <p class="text-light text-opacity-75" style="line-height: 1.8;">{{ project.description }}</p>
+            </div>
+
+            <!-- Challenge Section -->
+            {% if project.challenge %}
+            <div class="mb-5 p-4 rounded-4 border border-danger border-opacity-25 bg-danger bg-opacity-5">
+                <h4 class="fw-semibold text-danger mb-3">
+                    <i class="fa-solid fa-circle-exclamation me-2"></i>The Challenge
+                </h4>
+                <p class="text-light text-opacity-75 mb-0" style="line-height: 1.8;">{{ project.challenge }}</p>
+            </div>
+            {% endif %}
+
+            <!-- Solution Section -->
+            {% if project.solution %}
+            <div class="mb-5 p-4 rounded-4 border border-info border-opacity-25 bg-info bg-opacity-5">
+                <h4 class="fw-semibold text-info mb-3">
+                    <i class="fa-solid fa-lightbulb me-2"></i>The Solution
+                </h4>
+                <p class="text-light text-opacity-75 mb-0" style="line-height: 1.8;">{{ project.solution }}</p>
+            </div>
+            {% endif %}
+
+            <!-- Results Section -->
+            {% if project.results %}
+            <div class="mb-5 p-4 rounded-4 border border-success border-opacity-25 bg-success bg-opacity-5">
+                <h4 class="fw-semibold text-success mb-3">
+                    <i class="fa-solid fa-square-poll-vertical me-2"></i>Key Results & Impact
+                </h4>
+                <p class="text-light text-opacity-75 mb-0" style="line-height: 1.8;">{{ project.results }}</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Sidebar Meta Column -->
+        <div class="col-lg-4">
+            <div class="p-4 rounded-4 border border-secondary bg-secondary bg-opacity-10 shadow-sm sticky-top" style="top: 100px; z-index: 1;">
+                <h4 class="fw-semibold text-light mb-4">Project Details</h4>
+
+                <div class="mb-4">
+                    <small class="text-muted d-block text-uppercase mb-2" style="font-size: 0.75rem; letter-spacing: 0.05em;">Client Partner</small>
+                    <span class="text-light fw-medium">{{ project.title|slice:":12" }}...</span>
+                </div>
+
+                <div class="mb-4">
+                    <small class="text-muted d-block text-uppercase mb-2" style="font-size: 0.75rem; letter-spacing: 0.05em;">Technologies Used</small>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% if project.technologies %}
+                            {% for tech in project.technologies.split %}
+                                <span class="badge bg-dark border border-secondary text-info">{{ tech }}</span>
+                            {% endfor %}
+                        {% else %}
+                            <span class="text-muted">Not specified</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="mb-2">
+                    <small class="text-muted d-block text-uppercase mb-2" style="font-size: 0.75rem; letter-spacing: 0.05em;">Project Link</small>
+                    <span class="text-muted">Internal Case Study Only</span>
+                </div>
+
+                {% if user.is_authenticated %}
+                    <hr class="my-4 border-secondary opacity-25">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'project_update' project.slug %}" class="btn btn-outline-info"><i class="fa-solid fa-pen-to-square me-2"></i>Edit Case Study</a>
+                        <a href="{% url 'project_delete' project.slug %}" class="btn btn-outline-danger"><i class="fa-solid fa-trash me-2"></i>Delete Project</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

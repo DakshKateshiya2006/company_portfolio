@@ -1,0 +1,173 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #07111f 0%, #111827 100%);
+    --text-main: #f8fafc;
+    --text-heading: #ffffff;
+    --text-muted: #94a3b8;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --navbar-bg: rgba(7, 17, 31, 0.85);
+    --form-bg: #07111f;
+    --form-border: rgba(255, 255, 255, 0.15);
+    --form-text: #f8fafc;
+    --box-danger-bg: rgba(239, 68, 68, 0.05);
+    --box-danger-border: rgba(239, 68, 68, 0.25);
+    --box-info-bg: rgba(6, 182, 212, 0.05);
+    --box-info-border: rgba(6, 182, 212, 0.25);
+    --box-success-bg: rgba(34, 197, 94, 0.05);
+    --box-success-border: rgba(34, 197, 94, 0.25);
+    --badge-bg: #0b1523;
+}
+
+[data-theme="light"] {
+    --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    --text-main: #334155;
+    --text-heading: #0f172a;
+    --text-muted: #64748b;
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --border-color: rgba(15, 23, 42, 0.12);
+    --navbar-bg: rgba(241, 245, 249, 0.9);
+    --form-bg: #ffffff;
+    --form-border: rgba(15, 23, 42, 0.15);
+    --form-text: #0f172a;
+    --box-danger-bg: rgba(239, 68, 68, 0.08);
+    --box-danger-border: rgba(239, 68, 68, 0.35);
+    --box-info-bg: rgba(14, 165, 233, 0.08);
+    --box-info-border: rgba(14, 165, 233, 0.35);
+    --box-success-bg: rgba(34, 197, 94, 0.08);
+    --box-success-border: rgba(34, 197, 94, 0.35);
+    --badge-bg: #e2e8f0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-gradient) !important;
+    background-color: transparent !important;
+    color: var(--text-main) !important;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.bg-dark {
+    background: var(--bg-gradient) !important;
+    background-color: transparent !important;
+}
+
+body.text-light {
+    color: var(--text-main) !important;
+}
+
+.text-light {
+    color: var(--text-main) !important;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.navbar-brand {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.navbar-dark {
+    background-color: var(--navbar-bg) !important;
+    backdrop-filter: blur(14px);
+    transition: background-color 0.3s ease;
+}
+
+[data-theme="light"] .navbar-dark .navbar-brand {
+    color: var(--text-heading) !important;
+}
+
+[data-theme="light"] .navbar-dark .navbar-nav .nav-link {
+    color: var(--text-main) !important;
+}
+
+[data-theme="light"] .navbar-dark .navbar-nav .nav-link:hover {
+    color: #4f46e5 !important;
+}
+
+.card, .list-group-item {
+    background-color: var(--card-bg) !important;
+    border-color: var(--border-color) !important;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    color: var(--text-main) !important;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.border-secondary {
+    border-color: var(--border-color) !important;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #4f46e5, #06b6d4);
+    border: none;
+}
+
+.btn-outline-light {
+    color: var(--text-main) !important;
+    border-color: var(--text-muted) !important;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-light:hover {
+    background-color: var(--text-main) !important;
+    color: #07111f !important;
+    border-color: var(--text-main) !important;
+}
+
+.bg-dark {
+    background-color: var(--badge-bg) !important;
+    color: var(--text-main) !important;
+}
+
+.lead.text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* Form fields styling */
+.form-control {
+    background-color: var(--form-bg) !important;
+    border-color: var(--form-border) !important;
+    color: var(--form-text) !important;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(6, 182, 212, 0.25) !important;
+}
+
+/* Box elements */
+.bg-danger.bg-opacity-5 {
+    background-color: var(--box-danger-bg) !important;
+}
+.border-danger.border-opacity-25 {
+    border-color: var(--box-danger-border) !important;
+}
+
+.bg-info.bg-opacity-5 {
+    background-color: var(--box-info-bg) !important;
+}
+.border-info.border-opacity-25 {
+    border-color: var(--box-info-border) !important;
+}
+
+.bg-success.bg-opacity-5 {
+    background-color: var(--box-success-bg) !important;
+}
+.border-success.border-opacity-25 {
+    border-color: var(--box-success-border) !important;
+}
+
+.badge.bg-dark.border-secondary {
+    background-color: var(--badge-bg) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-muted) !important;
+}
+
+/* Wohl Widget Hover Glow Effect */
+.hover-glow:hover {
+    box-shadow: 0 0 25px rgba(6, 182, 212, 0.45) !important;
+    border-color: rgba(6, 182, 212, 0.9) !important;
+    transform: scale(1.05);
+}

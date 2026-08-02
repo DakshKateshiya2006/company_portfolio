@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Careers | Northstar Studio{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-5 justify-content-center text-center">
+        <div class="col-lg-8">
+            <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25 mb-3 px-3 py-2">Join Our Team</span>
+            <h1 class="display-5 fw-bold text-light mb-3">Shape the Future of Web Engineering</h1>
+            <p class="lead text-muted">We are always looking for passionate engineers and design purists who care about clean code, scalability, and pixel-perfection.</p>
+        </div>
+    </div>
+
+    <!-- Career Listings -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="list-group gap-3">
+                {% for job in jobs %}
+                <a href="{% url 'career_detail' job.slug %}" class="list-group-item list-group-item-action bg-secondary bg-opacity-10 border border-secondary text-light p-4 rounded-4 shadow-sm transition-all hover-glow">
+                    <div class="d-flex w-100 justify-content-between align-items-start mb-2">
+                        <h4 class="mb-1 fw-bold text-info">{{ job.title }}</h4>
+                        <span class="badge bg-primary bg-opacity-20 text-info border border-info border-opacity-25">{{ job.location }}</span>
+                    </div>
+                    <p class="mb-3 text-light text-opacity-75">{{ job.tagline }}</p>
+                    <div class="d-flex gap-3 small text-muted">
+                        <span><i class="fa-solid fa-briefcase me-2"></i>{{ job.type }}</span>
+                        <span><i class="fa-solid fa-clock me-2"></i>{{ job.experience }}</span>
+                        <span><i class="fa-solid fa-layer-group me-2"></i>{{ job.department }}</span>
+                    </div>
+                </a>
+                {% empty %}
+                <div class="text-center py-5">
+                    <p class="text-muted">No open roles at this time. Check back later!</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Culture Section -->
+    <div class="row mt-5 pt-5 justify-content-center text-center border-top border-secondary border-opacity-50">
+        <div class="col-lg-8">
+            <h3 class="fw-bold text-light mb-4">Our Engineering Culture</h3>
+            <div class="row g-4 text-start">
+                <div class="col-md-6">
+                    <h5 class="fw-semibold text-info"><i class="fa-solid fa-laptop-code me-2"></i>Developer Autonomy</h5>
+                    <p class="text-muted small">We hire smart people and trust them. There is no micromanagement. You run your own projects and set your own remote hours.</p>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="fw-semibold text-info"><i class="fa-solid fa-vial me-2"></i>TDD and Quality</h5>
+                    <p class="text-muted small">We maintain strict standards. Standard pull request reviews, continuous integration checks, and 90%+ test coverage limits production incidents.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

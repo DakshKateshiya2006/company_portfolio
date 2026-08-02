@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Delete {{ object.title }} | Northstar Studio{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card bg-danger bg-opacity-5 border border-danger border-opacity-25 p-4 rounded-4 shadow-lg text-center">
+                <div class="text-danger mb-4">
+                    <i class="fa-solid fa-triangle-exclamation fa-4x"></i>
+                </div>
+                <h2 class="mb-3 fw-bold text-light">Delete Project</h2>
+                <p class="text-muted small mb-4">Are you sure you want to permanently delete project "<strong>{{ object.title }}</strong>"? This action cannot be undone.</p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger btn-lg fw-semibold">Yes, Delete Project</button>
+                        <a href="{% url 'portfolio_detail' object.slug %}" class="btn btn-outline-light btn-lg">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

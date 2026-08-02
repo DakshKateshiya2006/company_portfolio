@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} | Northstar Studio{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-light">
+    <!-- Back Button -->
+    <a href="{% url 'blog' %}" class="btn btn-outline-secondary btn-sm mb-4">
+        <i class="fa-solid fa-arrow-left me-2"></i>Back to Blog
+    </a>
+
+    <!-- Header Section -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-8">
+            <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25 mb-3 px-3 py-2">{{ post.tag }}</span>
+            <h1 class="display-5 fw-bold text-light mb-3" style="line-height: 1.3;">{{ post.title }}</h1>
+            
+            <div class="d-flex align-items-center mt-4 p-3 rounded-3 bg-secondary bg-opacity-10 border border-secondary border-opacity-50">
+                <div class="bg-secondary rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                    <i class="fa-solid fa-user-pen text-info"></i>
+                </div>
+                <div>
+                    <span class="text-light d-block fw-semibold">{{ post.author }}</span>
+                    <span class="text-muted small">{{ post.date }} &bull; {{ post.read_time }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Section -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Article Body -->
+            <article class="post-content text-light text-opacity-75" style="font-size: 1.1rem; line-height: 1.9;">
+                {{ post.content|safe }}
+            </article>
+
+            <!-- Bottom Disclaimer/CTA -->
+            <div class="mt-5 pt-5 border-top border-secondary border-opacity-50">
+                <div class="p-4 rounded-4 bg-secondary bg-opacity-5 border border-secondary text-center">
+                    <h5 class="fw-semibold text-light mb-2">Interested in scaling your backend with Django?</h5>
+                    <p class="text-muted small mb-3">Our team specializes in performance tuning, API design, and system migrations.</p>
+                    <a href="{% url 'contact' %}" class="btn btn-primary btn-sm px-4 py-2">Consult with Our Engineers</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
